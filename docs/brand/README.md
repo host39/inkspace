@@ -2,17 +2,18 @@
 
 The brand for **Inkspace**, one place to find and edit documents, spreadsheets and presentations from all your homelab storage.
 
-The logo is **Fanned Sheets**: three sheets spread like cards in a hand, a white document in front with a coral sheet and a light blue sheet behind it, on a cobalt rounded square.
+The logo is **Fanned Sheets**: three sheets spread like cards in a hand, a document in front with a coral sheet and a light blue sheet behind it. The main logo is the sheets alone. A square version on a cobalt tile is there for places that need a square.
 
 ## What's Inside
 
 - `logo/svg` and `logo/png`: every form of the logo.
-  - `inkspace-icon`: the mark on its cobalt tile, the default. `-on-dark` is for very dark backgrounds, `-light` is the light tile for light surfaces.
-  - `inkspace-lockup`: icon plus wordmark. Use this wherever there is room. `-white` is for dark backgrounds.
+  - `inkspace-icon`: the main logo, the sheets alone, with a cobalt front sheet for light backgrounds. `-on-dark` has a white front sheet for dark backgrounds.
+  - `inkspace-icon-square`: the sheets on the cobalt tile. `-square-light` is on a light tile and `-square-on-dark` on a brighter tile for very dark backgrounds.
+  - `inkspace-lockup`: the sheets plus wordmark. Use this wherever there is room. `-white` is for dark backgrounds.
   - `inkspace-wordmark`: "Inkspace" alone, in Inter Display Bold converted to outlines (no font needed). `-white` is for dark backgrounds.
   - `inkspace-monochrome`: one colour on transparent, for themed icons, pinned tabs and print. `-white` is for dark backgrounds.
-- `icons`: PNGs from 16 to 1024 px (`icon-*`) and on the light tile (`icon-light-*`), `favicon.ico` (16, 32, 48), `favicon.svg` and `favicon-dark.svg`, `apple-touch-icon-180.png`, `android-chrome-192.png` and `-512.png`, `maskable-192.png` and `-512.png`, `monochrome-432.png`, and a `site.webmanifest`.
-- `social`: `github-avatar-500` and `banner-1280x640` (repo social preview, README header), plus a dark banner.
+- `icons`: the sheets alone from 16 to 1024 px (`icon-*`), the square versions at the same sizes (`icon-square-*`, `icon-square-light-*`), `favicon.ico` (16, 32, 48), `favicon.svg` (follows light and dark) and `favicon-dark.svg`. `apple-touch-icon`, `android-chrome-*` and `maskable*` use the square, because phones need a filled one. Also `monochrome-432.png` and a `site.webmanifest`.
+- `social`: `github-avatar-500` (square) and `banner-1280x640` (repo social preview, README header), plus a dark banner.
 - `colors`: `palette.css` (CSS variables as light-dark() pairs), `tokens.json`, `palette.svg` and `palette.png`.
 
 ## Quick Use
@@ -23,7 +24,10 @@ README header (paths assume the kit sits in `docs/brand/`):
 
 ```html
 <p align="center">
-  <img alt="" src="docs/brand/logo/svg/inkspace-icon.svg" width="88" height="88">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo/svg/inkspace-icon-on-dark.svg">
+    <img alt="" src="docs/brand/logo/svg/inkspace-icon.svg" width="88" height="88">
+  </picture>
 </p>
 ```
 
@@ -61,12 +65,13 @@ IBM Plex Sans for the interface and Source Serif 4 inside documents. The wordmar
 
 ## Rules
 
-- Clear space around the icon is at least a quarter of its width.
-- Smallest sizes: icon 16 px (use the favicon files at 32 px and below), lockup 120 px wide.
-- Keep the white document in front, the coral sheet on the left and the light blue sheet on the right.
+- Use the sheets alone by default. Use the square only where a place asks for a square, such as an avatar or a phone app icon.
+- Clear space around the logo is at least a quarter of its width.
+- Smallest sizes: logo 16 px (use the favicon files at 32 px and below), lockup 120 px wide.
+- Keep the front sheet in front, the coral sheet on the left and the light blue sheet on the right.
 - In text, write "Inkspace" with a capital I.
 - Use the files as they are: no stretching, rotating, outlines, shadows or gradients.
-- On dark backgrounds use the on-dark icon and the `-white` lockup and wordmark.
+- On dark backgrounds use `inkspace-icon-on-dark` and the `-white` lockup and wordmark.
 
 ## Branding Permissions
 
