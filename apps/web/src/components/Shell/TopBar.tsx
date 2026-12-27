@@ -1,5 +1,5 @@
-import icon from "@web/assets/images/inkspace-icon.svg";
 import { LineIcon } from "@web/components/Icon/LineIcon";
+import { Logo } from "@web/components/Icon/Logo";
 import { SearchBox } from "@web/components/Search/SearchBox";
 import { AccountMenu } from "@web/components/Shell/AccountMenu";
 import { settingsItems } from "@web/components/Shell/navigation";
@@ -51,7 +51,7 @@ const PhoneTitle: FC = () => {
   if (!back) {
     return (
       <Link to={path.home} className="flex items-center gap-2 text-lg font-semibold md:hidden">
-        <img src={icon} alt="" className="size-[30px]" />
+        <Logo className="size-[30px]" />
         {title}
       </Link>
     );
@@ -87,7 +87,7 @@ export const TopBar: FC<{ searchRef: RefObject<HTMLInputElement | null> }> = ({ 
         to={path.home}
         className="flex min-w-[200px] items-center gap-2.5 text-[17px] font-semibold max-md:hidden"
       >
-        <img src={icon} alt="" className="size-7" />
+        <Logo className="size-7" />
         Inkspace
       </Link>
       <div className="mx-auto w-full max-w-[640px] max-md:hidden">
