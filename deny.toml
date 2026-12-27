@@ -6,11 +6,12 @@
 unmaintained = "workspace"
 yanked = "deny"
 # Each entry needs a reason and a review date: { id = "RUSTSEC-0000-0000", reason = "..." }.
-# Both come through opaque-ke 4 and voprf 0.5 in rsauth, whose version requirements allow no fixed
+# The first two come through opaque-ke 4 and voprf 0.5 in rsauth, whose version requirements allow no fixed
 # release; the fixed crates arrive with opaque-ke 5 (https://github.com/atb00ker/rsauth/issues/134).
 ignore = [
     { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 through elliptic-curve 0.13: the OPAQUE suite is ristretto255 on curve25519-dalek, so no secret goes through crypto-bigint arithmetic. Review 2027-03-20 or when opaque-ke 5 is stable" },
     { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.1.3 uses the AVX-512 backend only when built with nightly; Inkspace builds on stable, which selects serial or AVX2. Review 2027-03-20 or when opaque-ke 5 is stable" },
+    { id = "RUSTSEC-2026-0724", reason = "zbus 5 through tauri-plugin-opener 2, which allows no fixed release: the plugin uses zbus only to show a file in the file manager, and Inkspace only opens web addresses with it. Review 2027-03-20 or when the plugin moves to zbus 6.9" },
 ]
 
 [licenses]
